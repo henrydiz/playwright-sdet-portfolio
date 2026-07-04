@@ -1,13 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../fixtures';
 import { LoggedInPage } from '../../pages/LoggedInPage';
 
-test('should login successfully and logout', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  const loggedInPage = new LoggedInPage(page);
+test('should login successfully and logout', async ({ page, loginPage }) => {
 
   await loginPage.goto();
-  await loginPage.login('student', 'Password123');
+
+  const loggedInPage = await loginPage.login('student','Password123');
 
   await loggedInPage.expectSuccessfulLogin();
 
@@ -18,8 +16,7 @@ test('should login successfully and logout', async ({ page }) => {
   );
 });
 
-test('should show error for invalid password', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('should show error for invalid password', async ({ page, loginPage }) => {
 
   await loginPage.goto();
   await loginPage.login('student', 'WrongPassword');

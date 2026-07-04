@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { LoginPage } from './LoginPage';
 
 export class LoggedInPage {
   private successMessage: Locator;
@@ -14,7 +15,9 @@ export class LoggedInPage {
     await expect(this.successMessage).toBeVisible();
   }
 
-  async logout() {
-    await this.logoutButton.click();
-  }
+async logout(): Promise<LoginPage> {
+  await this.logoutButton.click();
+
+  return new LoginPage(this.page);
+}
 }

@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { LoggedInPage } from './LoggedInPage';
 
 export class LoginPage {
   private usernameInput: Locator;
@@ -20,12 +21,12 @@ export class LoginPage {
     await this.page.goto('https://practicetestautomation.com/practice-test-login/');
   }
 
-  async login(username: string, password: string) {
+  async login(username: string, password: string) : Promise<LoggedInPage> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.submitButton.click();
+    return new LoggedInPage(this.page);
   }
-
 
   async expectSuccessfulLogin() {
     await expect(this.page).toHaveURL('https://practicetestautomation.com/logged-in-successfully/');

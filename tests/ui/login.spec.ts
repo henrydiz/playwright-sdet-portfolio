@@ -1,13 +1,15 @@
 import { test, expect } from '../fixtures';
-import { LoggedInPage } from '../../pages/LoggedInPage';
+import { users } from '../../data/users';
+
+test.beforeEach(async ({ loginPage }) => {
+  await loginPage.goto();
+});
 
 test('should login successfully and logout', async ({ page, loginPage }) => {
-
-  await loginPage.goto();
-
-  const loggedInPage = await loginPage.login('student','Password123');
-
-  await loggedInPage.expectSuccessfulLogin();
+  const loggedInPage = await loginPage.loginSuccessfully(
+    users.validUser.username,
+    users.validUser.password
+  );
 
   await loggedInPage.logout();
 
@@ -16,10 +18,11 @@ test('should login successfully and logout', async ({ page, loginPage }) => {
   );
 });
 
-test('should show error for invalid password', async ({ page, loginPage }) => {
-
-  await loginPage.goto();
-  await loginPage.login('student', 'WrongPassword');
+test('should show error for invalid password', async ({ loginPage }) => {
+  await loginPage.login(
+    users.invalidPasswordUser.username,
+    users.invalidPasswordUser.password
+  );
 
   await loginPage.expectLoginError('Your password is invalid!');
 });

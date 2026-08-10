@@ -1,9 +1,7 @@
-import { test, expect, request } from '@playwright/test';
+import { test, expect } from '../fixtures';
 
-test('should create a new user', async () => {
-  const api = await request.newContext({
-    baseURL: 'https://jsonplaceholder.typicode.com',
-  });
+
+test('should create a new user', async ({ api }) => {
 
   const payload = {
     name: 'Henry',

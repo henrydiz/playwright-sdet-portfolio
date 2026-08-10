@@ -1,10 +1,6 @@
-import { test, expect, request } from '@playwright/test';
+import { test, expect } from '../fixtures';
 
-test('should create, update, and delete a user through API workflow', async () => {
-
-  const api = await request.newContext({
-    baseURL: 'https://jsonplaceholder.typicode.com',
-  });
+test('should create, update, and delete a user through API workflow', async ({api}) => {
 
   const createPayload = {
     name: 'Henry',

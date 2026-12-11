@@ -10,15 +10,14 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-
-    this.usernameInput = page.locator('#username');
-    this.passwordInput = page.locator('#password');
+    this.usernameInput = page.getByRole('textbox', { name: 'Username' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
     this.submitButton = page.getByRole('button', { name: 'Submit' });
     this.errorMessage = page.locator('#error');
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://practicetestautomation.com/practice-test-login/');
+    await this.page.goto(`${process.env.UI_BASE_URL}/practice-test-login/`);
   }
 
   async login(
@@ -45,5 +44,15 @@ export class LoginPage extends BasePage {
   async expectLoginError(message: string): Promise<void> {
     await expect(this.errorMessage).toBeVisible();
     await expect(this.errorMessage).toContainText(message);
+  }
+
+  async expectNotLoginError(): Promise<void> {
+  await expect(this.errorMessage).not.toBeVisible();
+}
+
+  async expectLoginFormVisible(): Promise<void> {
+    await expect(this.usernameInput).toBeVisible();
+    await expect(this.passwordInput).toBeVisible();
+    await expect(this.submitButton).toBeVisible();
   }
 }

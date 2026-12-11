@@ -17,3 +17,11 @@ allure-report/
 .env
 .env.*
 !.env.example
+# Personal study files (keep out of the public portfolio)
+INTERVIEW-PREP*.md
+LEARNING.md
+QUIZ-PROGRESS.md
+TYPESCRIPT-LEARNING.md
+*.docx
+.claude/settings.local.json
+tests/practice/

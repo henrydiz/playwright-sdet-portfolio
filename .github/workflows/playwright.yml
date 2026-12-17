@@ -33,4 +33,4 @@ jobs:
              UI_BASE_URL: https://practicetestautomation.com
              TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
              TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
-              
+             BASE_URL: https://jsonplaceholder.typicode.com

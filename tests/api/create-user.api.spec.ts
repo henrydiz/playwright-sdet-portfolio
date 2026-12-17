@@ -1,4 +1,11 @@
 import { test, expect } from '../fixtures';
+import { z } from 'zod';
+
+const userSchema = z.object({
+  name: z.string(),
+  job: z.string(),
+  id: z.number(),
+});
 
 test('should create, update, and delete a user through API workflow', async ({api}) => {
 
@@ -20,6 +27,8 @@ test('should create, update, and delete a user through API workflow', async ({ap
   expect(createResponseBody.name).toBe(createPayload.name);
   expect(createResponseBody.job).toBe(createPayload.job);
   expect(createResponseBody.id).toBeDefined();
+
+  userSchema.parse(createResponseBody);
 
   // -------------------------
   // UPDATE USER (PUT)

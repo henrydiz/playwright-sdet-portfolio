@@ -14,5 +14,6 @@ setup('authenticate user', async ({ page }) => {
     users.validUser.password
   );
 
+  //this is the file where the authentication state will be saved
   await page.context().storageState({ path: authFile });
 });

@@ -8,7 +8,6 @@ export class LoggedInPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-
     this.successMessage = page.getByText('Logged In Successfully');
     this.logoutButton = page.getByRole('link', { name: 'Log out' });
   }

@@ -1,9 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'path';
+import { defineBddConfig } from 'playwright-bdd';
 
 dotenv.config({
   path: path.resolve(__dirname, '.env'),
+});
+
+const bddTestDir = defineBddConfig({
+features: 'features/*.feature',
+steps: ['features/steps/*.ts', 'tests/fixtures.ts'],
 });
 
 
@@ -22,7 +28,9 @@ export default defineConfig({
   ],
 
   use: {
-    trace: 'on',
+    baseURL: process.env.UI_BASE_URL,
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
   },
 
 projects: [
@@ -39,5 +47,13 @@ projects: [
       storageState: 'playwright/.auth/user.json',
     },
   },
+
+  {
+   name: 'bdd',
+   testDir: bddTestDir,
+   use: {
+    ...devices['Desktop Chrome'],
+  },
+},
 ],
 });

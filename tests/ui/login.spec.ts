@@ -11,6 +11,8 @@ test('should login successfully and logout', async ({ page, loginPage }) => {
     users.validUser.password
   );
 
+  await loginPage.expectNotLoginError();
+
   await loggedInPage.logout();
 
   await expect(page).toHaveURL(

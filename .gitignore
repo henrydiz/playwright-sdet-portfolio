@@ -25,3 +25,5 @@ TYPESCRIPT-LEARNING.md
 *.docx
 .claude/settings.local.json
 tests/practice/
+
+.features-gen/

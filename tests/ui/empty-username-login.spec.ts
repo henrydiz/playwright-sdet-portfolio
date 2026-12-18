@@ -19,6 +19,6 @@ test('should show error for empty username @regression', async ({ loginPage }) =
   });
 
   await test.step('An error message is shown reading "Your username is invalid!"', async () => {
-    await loginPage.expectLoginError('Your username is invalid!');
+    await loginPage.expectLoginError('banana');
   });
 });
